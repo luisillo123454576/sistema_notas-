@@ -1,0 +1,46 @@
+{% extends 'core/base.html' %}
+{% block title %}Registrar Estudiante{% endblock %}
+
+{% block content %}
+<style>
+.card {
+        background: rgba(247, 246, 246, 0.349); /* Fondo semitransparente para el formulario */
+        border-radius: 10px;
+        padding: 2rem;
+        max-width: 500px;
+        margin: 0 auto;
+        box-shadow: 0 4px 8px rgba(224, 221, 221, 0.1);
+    }
+    body {
+        background: url('https://interno.amiif.org/front/images/amiif-login.jpg') no-repeat center center fixed;
+        background-size: cover;
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .text-center {
+        text-align: center;
+    }
+    .btn {
+        padding: 0.5rem 1.5rem;
+        margin: 0 0.5rem;
+    }
+    h3 {
+        color: #333;
+        font-weight: 600;
+    }
+</style>
+<div class="card p-4">
+    <h3 class="text-center mb-4">Registrar Estudiante</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="text-center mt-3">
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a href="{% url 'matriculador_home' %}" class="btn btn-secondary">Volver</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

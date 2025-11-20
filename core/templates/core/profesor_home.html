@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+<title>{% block title %}Sistema de Matrículas profesor{% endblock %}</title>
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2 class="mb-4">👨‍🏫 Panel del Profesor</h2>
+    <p class="text-muted">Bienvenido, {{ user.username }}. Selecciona una acción:</p>
+
+    <div class="row justify-content-center mt-5">
+
+        <!-- Ver cursos -->
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'ver_cursos_profesor' %}" class="btn btn-primary w-100 p-3">
+                📚 Ver mis cursos
+            </a>
+        </div>
+
+        <!-- Calificar estudiantes -->
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'calificar_estudiante' profesor_id=1 curso_id=1 estudiante_id=1 %}" class="btn btn-success w-100 p-3">
+                🧾 Calificar estudiantes
+            </a>
+        </div>
+
+        <!-- Ver calificaciones -->
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'ver_estudiantes_curso' curso_id=1 %}" class="btn btn-info w-100 p-3">
+                📊 Ver calificaciones
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

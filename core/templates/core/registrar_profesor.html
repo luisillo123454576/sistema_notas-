@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Profesor</title>
+</head>
+<body>
+    <h1>Formulario de registro de profesor</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Registrar</button>
+    </form>
+
+    <a href="{% url 'matriculador_home' %}">Volver al panel</a>
+</body>
+</html>

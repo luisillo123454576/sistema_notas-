@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">🧾 Calificar Estudiante</h2>
+    <p><strong>Profesor:</strong> {{ profesor.nombre }} {{ profesor.apellido }}</p>
+    <p><strong>Curso:</strong> {{ curso.nombre }}</p>
+    <p><strong>Estudiante:</strong> {{ estudiante.nombre }} {{ estudiante.apellido }}</p>
+
+    <form method="post" class="mt-4">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">💾 Guardar Calificación</button>
+        <a href="{% url 'profesor_home' %}" class="btn btn-secondary">⬅ Volver</a>
+    </form>
+</div>
+{% endblock %}
+

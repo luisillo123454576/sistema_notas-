@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Iniciar sesión</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('https://crehana-blog.s3.amazonaws.com/media/filer_public/e3/ba/e3ba79ed-4de7-4b37-ae21-a7657503fc7d/fondos-pantalla-pc-3d-3.png') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+        .navbar {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 0;
+        }
+        .navbar a, .navbar button {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .navbar button {
+            background: #fff;
+            padding: 5px 15px;
+            border-radius: 5px;
+        }
+        .login-container {
+            background: rgba(98, 201, 230, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .login-container h2 {
+            margin-top: 0;
+        }
+        .login-container label {
+            display: block;
+            text-align: left;
+            margin: 10px 0 5px;
+        }
+        .login-container input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            border: 1px solid #d49b9b;
+            border-radius: 4px;
+        }
+        .login-container button {
+            width: 100%;
+            padding: 10px;
+            background: #78e74c;
+            color: #000000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .login-container .remember-me {
+            text-align: left;
+            margin: 10px 0;
+        }
+        .login-container .forgot-password {
+            float: right;
+            font-size: 0.9em;
+            color: #333;
+        }
+        .login-container a {
+            text-decoration: none;
+            color: #333;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <span class="close-btn">×</span>
+        <h2>Login</h2>
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <label>Usuario:</label>
+            <input type="text" name="username" required><br>
+            <label>Contraseña:</label>
+            <input type="password" name="password" required><br>
+            <div class="remember-me">
+                <input type="checkbox" name="remember_me"> Remember me
+                <a href="#" class="forgot-password">Forgot Password?</a>
+            </div>
+            <button type="submit">Entrar</button>
+            <p>Don't have an account? <a href="#">Register</a></p>
+        </form>
+    </div>
+</body>
+</html>

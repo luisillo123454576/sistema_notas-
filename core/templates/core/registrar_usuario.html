@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registrar Usuario</title>
+</head>
+<body>
+    <h1>Registrar nuevo usuario</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Guardar usuario</button>
+    </form>
+    <a href="{% url 'matriculador_home' %}">Volver al panel</a>
+</body>
+</html>
